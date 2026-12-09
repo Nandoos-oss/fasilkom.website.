@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tugas Fasilkom B</title>
+<meta name="theme-color" content="#0a0a0c">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--bd:#e2e5ea;--tx:#0f1319;--mu:#6b7280;--ac:#0284c7;--acbg:#e0f2fe;--ok:#059669;--bad:#dc2626;--inp:#f0f2f5;--btn:#111827;--btnt:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0a0c;--card:#111114;--bd:#25272d;--tx:#f3f4f6;--mu:#9ca3af;--ac:#38bdf8;--acbg:#0c2a3d;--ok:#34d399;--bad:#f87171;--inp:#000;--btn:#fff;--btnt:#111}}
+:root[data-theme=dark]{--bg:#0a0a0c;--card:#111114;--bd:#25272d;--tx:#f3f4f6;--mu:#9ca3af;--ac:#38bdf8;--acbg:#0c2a3d;--ok:#34d399;--bad:#f87171;--inp:#000;--btn:#fff;--btnt:#111}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.mu{color:var(--mu)}.small{font-size:13px}.pre{white-space:pre-wrap;word-break:break-word}.ok{color:var(--ok)}.bad{color:var(--bad)}
+#app{min-height:100vh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:12px 16px;display:flex;align-items:center;gap:12px}
+header .t{flex:1;min-width:0}header h1{margin:0;font-size:19px}header p{margin:0;font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon{background:none;border:0;font-size:22px;cursor:pointer;padding:4px 6px}
+.pill{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;font-size:14px;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;padding:16px 16px 100px;max-width:760px;width:100%;margin:0 auto}
+nav.bn{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--bd);display:flex;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+nav.bn a{flex:1;text-align:center;color:var(--mu);text-decoration:none;font-size:12px}
+nav.bn a b{display:block;font-size:22px;font-weight:400}nav.bn a.on{color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.gap{justify-content:flex-start;margin-top:10px}
+.chip{background:var(--acbg);color:var(--ac);border-radius:12px;padding:3px 10px;font-size:13px}
+.dl{font-size:13px;color:var(--mu)}
+.task h3{margin:10px 0 4px;font-size:17px}
+.btn{border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:9px 14px;cursor:pointer}
+.btn.pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}.btn.dng{color:var(--bad)}
+.btn:disabled{opacity:.5}
+.tabs{display:flex;border-bottom:1px solid var(--bd);margin:-16px -16px 16px;padding:0 8px;overflow-x:auto}
+.tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:14px 6px;color:var(--mu);cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--tx);border-color:var(--ac)}
+.tabs i{font-style:normal;background:var(--inp);border-radius:10px;padding:1px 8px;margin-left:4px;font-size:13px}
+.empty{text-align:center;padding:60px 20px}.empty h3{margin:12px 0 4px}
+input,select,textarea{width:100%;background:var(--inp);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:6px 0 12px}
+label{font-size:14px;color:var(--mu)}
+.bar{height:10px;background:var(--inp);border-radius:6px;overflow:hidden;margin:12px 0 8px}.bar div{height:100%;background:var(--ok)}
+.ch{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--bd);text-decoration:none;color:inherit}
+.ch .em{width:48px;height:48px;border-radius:14px;background:var(--card);border:1px solid var(--bd);display:grid;place-items:center;font-size:24px}
+.ch .nm{flex:1}.ch b{font-size:17px}
+.avatar{width:60px;height:60px;border-radius:50%;background:#1e1b4b;color:#a5b4fc;display:grid;place-items:center;font-weight:700;font-size:22px;flex:none}
+.theme{display:flex;gap:8px}.theme button{flex:1}.theme .on{border-color:var(--ac);background:var(--acbg);color:var(--ac)}
+details.ai{background:var(--inp);border-radius:12px;padding:10px 12px;margin-top:10px}details.ai summary{cursor:pointer}
+.ans{margin:10px 0;font-size:14px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9;display:none}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:78%;max-width:320px;background:var(--bg);border-right:1px solid var(--bd);z-index:10;transform:translateX(-100%);transition:.2s;display:flex;flex-direction:column}
+body.dr .drawer{transform:none}body.dr .scrim{display:block}
+.drawer a{display:flex;gap:12px;align-items:center;padding:12px 16px;margin:2px 8px;border-radius:12px;color:var(--tx);text-decoration:none}
+.drawer a.on{background:var(--acbg);color:var(--ac)}
+.logo{width:40px;height:40px;border-radius:12px;background:#0ea5e9;color:#fff;display:grid;place-items:center;font-weight:700}
+.auth{max-width:380px;margin:0 auto;padding:60px 20px}.auth h1{margin:14px 0 4px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--btn);color:var(--btnt);padding:10px 18px;border-radius:20px;z-index:20;display:none;max-width:90%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = { token: localStorage.getItem('tk'), user: null, channels: [], tasks: [], state: { done: {}, ai: {} }, tab: 'todo', auth: { step: 'nim', nim: '', name: '' }, subs: null, busy: '' };
+
+/* ---------- util ---------- */
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3000)}
+async function api(path, body){
+  const o={method:body?'POST':'GET',headers:{'Content-Type':'application/json'}};
+  if(S.token)o.headers.Authorization='Bearer '+S.token;
+  if(body)o.body=JSON.stringify(body);
+  let r,j={};
+  try{r=await fetch('/api/'+path,o)}catch{throw new Error('Tidak ada koneksi')}
+  try{j=await r.json()}catch{}
+  if(r.status===401&&path!=='auth'){logout();throw new Error(j.error||'Sesi habis')}
+  if(!r.ok)throw new Error(j.error||'Terjadi kesalahan');
+  return j;
+}
+const fmt = d => new Date(d).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'})+' WIB';
+const status = t => S.state.done[t.id] ? 'done' : (new Date(t.deadline) < Date.now() ? 'late' : 'todo');
+const byDeadline = (a,b) => new Date(a.deadline)-new Date(b.deadline);
+const isAdmin = () => S.user?.role === 'admin';
+function logout(){localStorage.removeItem('tk');S.token=null;S.user=null;S.auth={step:'nim',nim:'',name:''};render()}
+function applyTheme(){const t=localStorage.getItem('theme')||'auto';if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t)}
+
+/* ---------- data ---------- */
+async function load(){
+  const d = await api('data');
+  S.user=d.user;S.channels=d.channels;S.tasks=d.tasks;S.state=d.state;
+}
+async function boot(){
+  applyTheme();
+  if(S.token){try{await load()}catch{}}
+  render();
+}
+
+/* ---------- views ---------- */
+function authView(){
+  const a=S.auth;
+  let body;
+  if(a.step==='nim') body=`<form data-form="nim"><label>NIM</label><input name="nim" inputmode="text" autocomplete="username" placeholder="Masukkan NIM kamu" value="${esc(a.nim)}" required><button class="btn pri" style="width:100%">Lanjut</button></form>`;
+  else if(a.step==='register') body=`<p class="mu">Halo <b>${esc(a.name)}</b>! Ini login pertamamu. Buat password baru untuk akunmu.</p><form data-form="register"><label>Password baru (min. 6 karakter)</label><input type="password" name="p1" autocomplete="new-password" required><label>Ulangi password</label><input type="password" name="p2" autocomplete="new-password" required><button class="btn pri" style="width:100%">Buat Akun & Masuk</button></form><p class="small"><a href="#" data-act="back">← Ganti NIM</a></p>`;
+  else body=`<p class="mu">Halo <b>${esc(a.name)}</b>, masukkan password kamu.</p><form data-form="login"><label>Password</label><input type="password" name="p" autocomplete="current-password" required><button class="btn pri" style="width:100%">Masuk</button></form><p class="small"><a href="#" data-act="back">← Ganti NIM</a></p>`;
+  return `<div class="auth"><div class="logo" style="width:56px;height:56px;font-size:20px">FB</div><h1>Tugas Fasilkom B</h1><p class="mu">Papan Tugas Kelas</p>${body}</div>`;
+}
+
+function taskCard(t){
+  const ch=S.channels.find(c=>c.id===t.channelId)||{};
+  const st=status(t),a=S.state.ai[t.id];
+  const busy=S.busy===t.id;
+  return `<div class="card task"><div class="row"><span class="chip">${esc(ch.emoji||'📚')} ${esc(ch.name||'-')}</span><span class="dl ${st==='late'?'bad':''}">⏰ ${fmt(t.deadline)}</span></div>
+  <h3>${esc(t.title)}</h3><div class="mu small pre">${esc(t.description||'')}</div>
+  ${a?aiBlock(a):''}
+  <div class="row gap"><button class="btn" data-act="done" data-id="${t.id}">${st==='done'?'↩ Batal selesai':'✓ Tandai selesai'}</button>
+  <button class="btn pri" data-act="ai" data-id="${t.id}" ${S.busy?'disabled':''}>${busy?'⏳ Mengerjakan…':'🤖 '+(a?'Kerjakan ulang':'Kerjakan dengan AI')}</button></div></div>`;
+}
+function aiBlock(a){
+  const c=a.score>=75?'ok':a.score>=50?'':'bad';
+  return `<details class="ai"><summary>🤖 Hasil AI · Skor <b class="${c}">${a.score}</b>/100</summary><div class="pre ans">${esc(a.answer)}</div><div class="mu small"><b>Penilaian AI:</b> ${esc(a.feedback)}<br>Skor ini estimasi AI, bukan nilai dosen.</div></details>`;
+}
+
+function homeView(){
+  const sorted=[...S.tasks].sort(byDeadline);
+  const groups={todo:[],done:[],late:[]};
+  sorted.forEach(t=>groups[status(t)].push(t));
+  const list=groups[S.tab];
+  const pending=groups.todo.length+groups.late.length;
+  const tab=(k,l)=>`<button class="${S.tab===k?'on':''}" data-act="tab" data-id="${k}">${l}<i>${groups[k].length}</i></button>`;
+  return `<div class="tabs">${tab('todo','Belum selesai')}${tab('done','Selesai')}${tab('late','Lewat deadline')}</div>
+  ${pending?`<button class="btn pri" style="width:100%;margin-bottom:14px" data-act="aiall" ${S.busy?'disabled':''}>${S.busy==='all'?'⏳ '+esc(S.progress||'Mengerjakan…'):'🤖 Kerjakan semua dengan AI ('+pending+')'}</button>`:''}
+  ${list.length?list.map(taskCard).join(''):`<div class="empty"><div style="font-size:40px">✨</div><h3>Belum ada tugas, santai dulu 🎉</h3><p class="mu">Semua tugas aktif sudah beres atau memang belum ada tugas baru.</p></div>`}`;
+}
+
+function channelsView(){
+  const active=c=>S.tasks.filter(t=>t.channelId===c.id&&status(t)==='todo').length;
+  const cs=[...S.channels].sort((a,b)=>active(b)-active(a));
+  if(!cs.length)return `<div class="empty"><h3>Belum ada channel</h3></div>`;
+  return cs.map(c=>`<a class="ch" href="#/channel/${c.id}"><div class="em">${esc(c.emoji)}</div><div class="nm"><b>${esc(c.name)}</b><div class="mu">${esc(c.teacher)}</div></div>${active(c)?`<span class="chip">${active(c)} aktif</span>`:''}<span class="mu">›</span></a>`).join('');
+}
+function channelDetail(id){
+  const ts=S.tasks.filter(t=>t.channelId===id).sort(byDeadline);
+  return ts.length?ts.map(taskCard).join(''):`<div class="empty"><h3>Belum ada tugas di channel ini</h3></div>`;
+}
+
+function profileView(){
+  const u=S.user,total=S.tasks.length,done=S.tasks.filter(t=>S.state.done[t.id]).length;
+  const th=localStorage.getItem('theme')||'auto';
+  const tb=(k,l)=>`<button class="btn ${th===k?'on':''}" data-act="theme" data-id="${k}">${l}</button>`;
+  const ini=u.name.split(' ').slice(0,2).map(w=>w[0]).join('');
+  return `<div class="card row" style="flex-wrap:nowrap;justify-content:flex-start;gap:16px"><div class="avatar">${esc(ini)}</div><div><b style="font-size:20px">${esc(u.name)}</b> <span class="chip">${isAdmin()?'Admin':'Mahasiswa'}</span><div class="mu">${isAdmin()?'Akun admin':'NIM: '+esc(u.nim)}</div><div class="mu small">Nama diambil otomatis dari data NIM kelas dan tidak dapat diubah mandiri.</div></div></div>
+  <div class="card"><div class="row"><b>✅ Progres Tugas Kamu</b><b class="ok">${done} / ${total} selesai</b></div><div class="bar"><div style="width:${total?done/total*100:0}%"></div></div><div class="mu">${total?'':'Belum ada tugas yang diposting oleh admin.'}</div></div>
+  <div class="card"><b>Tema Tampilan</b><div class="theme" style="margin-top:12px">${tb('auto','Ikuti HP')}${tb('light','Terang')}${tb('dark','Gelap')}</div></div>
+  ${isAdmin()?'':`<div class="card"><b>🔑 Ganti Password</b><form data-form="chpw" style="margin-top:12px"><label>Password saat ini</label><input type="password" name="o" required><label>Password baru (min. 6 karakter)</label><input type="password" name="n1" required><label>Ulangi password baru</label><input type="password" name="n2" required><button class="btn pri">Simpan Password Baru</button></form></div>`}
+  <button class="btn dng" style="width:100%;padding:16px" data-act="logout">⎋ Keluar (Logout)</button>`;
+}
+
+function adminView(){
+  const chOpts=S.channels.map(c=>`<option value="${c.id}">${esc(c.emoji)} ${esc(c.name)}</option>`).join('');
+  return `<div class="card"><b>➕ Tambah Channel Mata Kuliah</b><form data-form="addch" style="margin-top:10px"><label>Nama mata kuliah</label><input name="name" required><label>Dosen</label><input name="teacher"><label>Emoji</label><input name="emoji" value="📚" maxlength="4"><button class="btn pri">Tambah Channel</button></form></div>
+  <div class="card"><b>📝 Tambah Tugas</b>${S.channels.length?`<form data-form="addtask" style="margin-top:10px"><label>Channel</label><select name="channelId">${chOpts}</select><label>Judul tugas</label><input name="title" required><label>Soal / instruksi (dipakai AI untuk mengerjakan)</label><textarea name="description" rows="5"></textarea><label>Deadline (WIB)</label><input type="datetime-local" name="deadline" required><button class="btn pri">Posting Tugas</button></form>`:'<p class="mu">Buat channel dulu.</p>'}</div>
+  <div class="card"><b>Daftar Tugas</b>${S.tasks.length?[...S.tasks].sort(byDeadline).map(t=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--bd)"><div><b>${esc(t.title)}</b><div class="mu small">${esc((S.channels.find(c=>c.id===t.channelId)||{}).name||'-')} · ${fmt(t.deadline)}</div></div><button class="btn dng" data-act="deltask" data-id="${t.id}">Hapus</button></div>`).join(''):'<p class="mu">Belum ada tugas.</p>'}</div>
+  <div class="card"><b>Daftar Channel</b>${S.channels.map(c=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--bd)"><div>${esc(c.emoji)} <b>${esc(c.name)}</b> <span class="mu small">${esc(c.teacher)}</span></div><button class="btn dng" data-act="delch" data-id="${c.id}">Hapus</button></div>`).join('')||'<p class="mu">Belum ada channel.</p>'}</div>
+  <div class="card"><div class="row"><b>📊 Hasil Pengerjaan Mahasiswa</b><button class="btn" data-act="subs">${S.subs?'Muat ulang':'Tampilkan'}</button></div>${S.subs?subsView():''}</div>`;
+}
+function subsView(){
+  if(!S.subs.length)return '<p class="mu">Belum ada aktivitas.</p>';
+  return S.subs.map(s=>{
+    const ai=Object.entries(s.state.ai||{}),dn=Object.keys(s.state.done||{}).length;
+    const avg=ai.length?Math.round(ai.reduce((x,[,v])=>x+v.score,0)/ai.length):'-';
+    const items=ai.map(([id,v])=>{const t=S.tasks.find(t=>t.id===id);return `<details class="ai"><summary>${esc(t?t.title:'(tugas dihapus)')} · Skor <b>${v.score}</b></summary><div class="pre ans">${esc(v.answer)}</div><div class="mu small"><b>Penilaian AI:</b> ${esc(v.feedback)}</div></details>`}).join('');
+    return `<details style="margin-top:10px"><summary><b>${esc(s.name)}</b> <span class="mu small">${esc(s.nim)} · selesai ${dn} · AI ${ai.length} · rata-rata ${avg}</span></summary>${items||'<p class="mu small">Belum memakai AI.</p>'}</details>`;
+  }).join('');
+}
+
+function shell(){
+  const parts=(location.hash||'#/').slice(1).split('/');
+  const page=parts[1]||'';
+  let title,sub,body;
+  if(page==='channels'){title='Channel Mata Kuliah';sub='Channel dengan tugas aktif otomatis di paling atas';body=channelsView()}
+  else if(page==='channel'){const c=S.channels.find(c=>c.id===parts[2]);title=c?c.name:'Channel';sub=c?c.teacher:'';body=channelDetail(parts[2])}
+  else if(page==='profile'){title='Profil Saya';sub='Statistik tugas & pengaturan password';body=profileView()}
+  else if(page==='admin'&&isAdmin()){title='Panel Admin';sub='Kelola channel, tugas & hasil AI';body=adminView()}
+  else{title='Semua Tugas';sub='Urut deadline terdekat · Zona WIB';body=homeView()}
+  const on=p=>page===p?'on':'';
+  const ini=S.user.name.split(' ').slice(0,2).map(w=>w[0]).join('');
+  return `<div class="scrim" data-act="drawer"></div>
+  <aside class="drawer"><div class="row" style="padding:16px;border-bottom:1px solid var(--bd);justify-content:flex-start;gap:12px"><div class="logo">FB</div><div><b>Tugas Fasilkom B</b><div class="mu small">Papan Tugas Kelas</div></div></div>
+  <a class="${page===''||page==='channel'&&0?'on':''}" href="#/">🏠 Semua Tugas</a><a class="${on('profile')}" href="#/profile">👤 Profil Saya</a>${isAdmin()?`<a class="${on('admin')}" href="#/admin">🛠 Panel Admin</a>`:''}
+  <div class="mu small" style="padding:16px 16px 6px"># CHANNEL MATA KULIAH · ${S.channels.length}</div>
+  <div style="overflow:auto;flex:1">${S.channels.map(c=>`<a href="#/channel/${c.id}">${esc(c.emoji)} <div><b>${esc(c.name)}</b><div class="mu small">${esc(c.teacher)}</div></div></a>`).join('')}</div>
+  <div class="row" style="padding:14px 16px;border-top:1px solid var(--bd);justify-content:flex-start;gap:12px"><div class="avatar" style="width:40px;height:40px;font-size:15px">${esc(ini)}</div><div><b>${esc(S.user.name)}</b><div class="mu small">${esc(S.user.nim)}</div></div></div></aside>
+  <header><button class="icon" data-act="drawer">☰</button><div class="t"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><button class="icon" data-act="themecycle">◐</button><span class="pill">${esc(S.user.name.split(' ')[0])}</span></header>
+  <main>${body}</main>
+  <nav class="bn"><a class="${page===''?'on':''}" href="#/"><b>⌂</b>Beranda</a><a class="${on('channels')}" href="#/channels"><b>#</b>Channel</a>${isAdmin()?`<a class="${on('admin')}" href="#/admin"><b>🛠</b>Admin</a>`:''}<a class="${on('profile')}" href="#/profile"><b>◔</b>Profil</a></nav>`;
+}
+
+function render(){
+  document.body.classList.remove('dr');
+  $('#app').innerHTML = (S.token&&S.user) ? shell() : authView();
+}
+window.addEventListener('hashchange',render);
+
+/* ---------- actions ---------- */
+async function runAI(id){
+  const r=await api('ai',{taskId:id});
+  S.state.ai[id]=r.result;S.state.done[id]=true;
+}
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const act=el.dataset.act,id=el.dataset.id;
+  if(el.tagName==='A')e.preventDefault();
+  try{
+    if(act==='drawer'){document.body.classList.toggle('dr');return}
+    if(act==='back'){S.auth={step:'nim',nim:'',name:''};render();return}
+    if(act==='tab'){S.tab=id;render();return}
+    if(act==='logout'){logout();return}
+    if(act==='theme'){localStorage.setItem('theme',id);applyTheme();render();return}
+    if(act==='themecycle'){const o=['auto','light','dark'],n=o[(o.indexOf(localStorage.getItem('theme')||'auto')+1)%3];localStorage.setItem('theme',n);applyTheme();toast('Tema: '+({auto:'Ikuti HP',light:'Terang',dark:'Gelap'})[n]);return}
+    if(act==='done'){const v=!S.state.done[id];await api('data',{action:'toggleDone',taskId:id,done:v});if(v)S.state.done[id]=true;else delete S.state.done[id];render();return}
+    if(act==='ai'){S.busy=id;render();try{await runAI(id);toast('Selesai dikerjakan AI')}finally{S.busy='';render()}return}
+    if(act==='aiall'){
+      const todo=S.tasks.filter(t=>!S.state.ai[t.id]&&status(t)!=='done').sort(byDeadline);
+      S.busy='all';let ok=0;
+      for(const [i,t] of todo.entries()){
+        S.progress=`Mengerjakan ${i+1}/${todo.length}: ${t.title}`;render();
+        try{await runAI(t.id);ok++}catch(err){toast(err.message)}
+      }
+      S.busy='';S.progress='';render();toast(`${ok} tugas dikerjakan AI`);return;
+    }
+    if(act==='delch'&&confirm('Hapus channel beserta semua tugasnya?')){const r=await api('data',{action:'deleteChannel',id});S.channels=r.channels;S.tasks=r.tasks;render();return}
+    if(act==='deltask'&&confirm('Hapus tugas ini?')){const r=await api('data',{action:'deleteTask',id});S.tasks=r.tasks;render();return}
+    if(act==='subs'){el.textContent='Memuat…';const r=await api('data',{action:'submissions'});S.subs=r.subs;render();return}
+  }catch(err){toast(err.message)}
+});
+
+document.addEventListener('submit',async e=>{
+  const f=e.target.closest('[data-form]');if(!f)return;
+  e.preventDefault();
+  const k=f.dataset.form,v=Object.fromEntries(new FormData(f));
+  const btn=f.querySelector('button');btn&&(btn.disabled=true);
+  try{
+    if(k==='nim'){
+      const r=await api('auth',{action:'check',nim:v.nim});
+      S.auth={step:r.exists?'login':'register',nim:v.nim.trim(),name:r.name};render();
+    }else if(k==='register'){
+      if(v.p1!==v.p2)throw new Error('Password tidak sama');
+      await finishAuth(await api('auth',{action:'register',nim:S.auth.nim,password:v.p1}));
+    }else if(k==='login'){
+      await finishAuth(await api('auth',{action:'login',nim:S.auth.nim,password:v.p}));
+    }else if(k==='chpw'){
+      if(v.n1!==v.n2)throw new Error('Password baru tidak sama');
+      await api('auth',{action:'change',oldPassword:v.o,newPassword:v.n1});f.reset();toast('Password berhasil diganti');
+    }else if(k==='addch'){
+      const r=await api('data',{action:'addChannel',...v});S.channels=r.channels;toast('Channel ditambahkan');render();
+    }else if(k==='addtask'){
+      v.deadline=new Date(v.deadline+':00+07:00').toISOString();
+      const r=await api('data',{action:'addTask',...v});S.tasks=r.tasks;toast('Tugas diposting');render();
+    }
+  }catch(err){toast(err.message)}
+  finally{btn&&(btn.disabled=false)}
+});
+async function finishAuth(r){
+  S.token=r.token;localStorage.setItem('tk',r.token);
+  await load();location.hash='#/';render();
+}
+boot();
+</script>
+</body>
+</html>
